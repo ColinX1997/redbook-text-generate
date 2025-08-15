@@ -1,0 +1,132 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  
+  <!-- 欢迎卡片 -->
+  <view class="card welcome-card">
+    <view class="welcome-content">
+      <view class="welcome-text">
+        <text class="welcome-title">创作吸引人的社交媒体内容</text>
+        <text class="welcome-subtitle">让AI帮你生成小红书、抖音、微博的热门标题和描述</text>
+      </view>
+      <text class="welcome-emoji">✨</text>
+    </view>
+  </view>
+
+  <!-- 表单卡片 -->
+  <view class="card form-card">
+    
+    <!-- 平台选择 -->
+    <view class="form-section">
+      <text class="section-title">选择发布平台</text>
+      <picker 
+        bindchange="onPlatformChange" 
+        value="{{platformIndex}}" 
+        range="{{platforms}}" 
+        range-key="label"
+      >
+        <view class="picker-display">
+          <view class="platform-option">
+            <text class="platform-icon" style="color: {{platforms[platformIndex].color}}">{{platforms[platformIndex].icon}}</text>
+            <text class="platform-label">{{platforms[platformIndex].label}}</text>
+          </view>
+          <text class="picker-arrow">></text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- API密钥输入 -->
+    <view class="form-section">
+      <text class="section-title">API配置</text>
+      <view class="input-group">
+        <input 
+          class="api-input"
+          type="text"
+          password="{{!showApiKey}}"
+          placeholder="请输入DeepSeek API密钥"
+          value="{{apiKey}}"
+          bindinput="onApiKeyInput"
+        />
+        <button class="toggle-btn" bindtap="toggleApiKeyVisibility">
+          {{showApiKey ? '隐藏' : '显示'}}
+        </button>
+      </view>
+      <text class="input-hint">密钥会自动保存在本地，方便下次使用</text>
+      
+      <view wx:if="{{apiKey}}" class="api-status mt-16">
+        <text class="status-icon">✓</text>
+        <text class="status-text">API密钥已保存到本地</text>
+        <button class="clear-btn" bindtap="clearApiKey">清除</button>
+      </view>
+    </view>
+
+    <!-- 内容输入 -->
+    <view class="form-section">
+      <text class="section-title">内容描述</text>
+      <textarea 
+        class="content-textarea"
+        placeholder="请详细描述你想要发布的内容，比如：今天去了新开的咖啡店，环境很棒，咖啡味道也不错..."
+        value="{{userContent}}"
+        bindinput="onContentInput"
+        maxlength="500"
+        show-confirm-bar="{{false}}"
+      ></textarea>
+      <text class="input-hint">描述得越详细，生成的内容质量会越高 ({{userContent.length}}/500)</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-buttons">
+      <button 
+        class="btn-primary generate-btn"
+        bindtap="generateContent"
+        disabled="{{isLoading || !canGenerate}}"
+        loading="{{isLoading}}"
+      >
+        {{isLoading ? '正在生成中...' : '生成精彩内容'}}
+      </button>
+      
+      <button 
+        wx:if="{{hasResults}}"
+        class="btn-secondary clear-btn mt-16"
+        bindtap="clearResults"
+      >
+        重新开始
+      </button>
+    </view>
+
+  </view>
+
+  <!-- 错误提示 -->
+  <view wx:if="{{error}}" class="card error-card">
+    <view class="error-content">
+      <text class="error-icon">⚠️</text>
+      <text class="error-text">{{error}}</text>
+    </view>
+  </view>
+
+  <!-- 使用小贴士 -->
+  <view class="card tips-card">
+    <view class="tips-header">
+      <text class="tips-icon">💡</text>
+      <text class="tips-title">使用小贴士</text>
+    </view>
+    <view class="tips-content">
+      <view class="tip-item">
+        <text class="tip-icon">✓</text>
+        <text class="tip-text">描述内容时可以包含具体的场景、感受和细节</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">✓</text>
+        <text class="tip-text">不同平台会生成适合该平台风格的内容</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">✓</text>
+        <text class="tip-text">可以多次生成，选择最满意的版本</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-icon">🔒</text>
+        <text class="tip-text">API密钥会安全保存在本地，无需重复输入</text>
+      </view>
+    </view>
+  </view>
+
+</view>

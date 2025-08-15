@@ -1,0 +1,90 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  
+  <!-- 标题卡片 -->
+  <view class="card result-card">
+    <view class="card-header">
+      <text class="card-icon">📝</text>
+      <text class="card-title">吸引人的标题</text>
+      <button class="copy-btn" bindtap="copyContent" data-type="title" data-content="{{resultData.title}}">
+        复制
+      </button>
+    </view>
+    <view class="card-content">
+      <text class="content-text">{{resultData.title}}</text>
+    </view>
+  </view>
+
+  <!-- 描述卡片 -->
+  <view class="card result-card">
+    <view class="card-header">
+      <text class="card-icon">📄</text>
+      <text class="card-title">精彩描述</text>
+      <button class="copy-btn" bindtap="copyContent" data-type="description" data-content="{{resultData.description}}">
+        复制
+      </button>
+    </view>
+    <view class="card-content">
+      <text class="content-text description-text">{{resultData.description}}</text>
+    </view>
+  </view>
+
+  <!-- 标签卡片 -->
+  <view class="card result-card">
+    <view class="card-header">
+      <text class="card-icon">🏷️</text>
+      <text class="card-title">热门标签</text>
+      <button class="copy-btn" bindtap="copyAllTags">
+        复制全部
+      </button>
+    </view>
+    <view class="card-content">
+      <view class="tags-container">
+        <text 
+          wx:for="{{resultData.hashtags}}" 
+          wx:key="*this"
+          class="tag-chip"
+          style="background-color: {{tagColors[index % tagColors.length]}}"
+          bindtap="copyContent"
+          data-type="tag"
+          data-content="{{item}}"
+        >
+          {{item}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-primary" bindtap="regenerateContent">
+      🔄 重新生成
+    </button>
+    <button class="btn-secondary" bindtap="backToHome">
+      📝 创建新内容
+    </button>
+  </view>
+
+  <!-- 使用说明 -->
+  <view class="card tips-card">
+    <view class="tips-header">
+      <text class="tips-icon">💡</text>
+      <text class="tips-title">使用说明</text>
+    </view>
+    <view class="tips-content">
+      <view class="tip-item">
+        <text class="tip-text">• 点击任意卡片右上角的"复制"按钮可以复制对应内容</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-text">• 点击标签可以单独复制该标签</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-text">• 可以多次重新生成直到满意为止</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-text">• 建议根据平台特色适当调整内容</text>
+      </view>
+    </view>
+  </view>
+
+</view>
